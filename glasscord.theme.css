@@ -143,7 +143,7 @@
     --mention-foreground: #a9d5ff;
     --message-mentioned-background-default: rgb(255 159 10 / 0.1);
     --message-mentioned-background-hover: rgb(255 159 10 / 0.14);
-    --badge-notification-background: #d93329;
+    --badge-notification-background: #5a5a62;
 
     --status-online: #30d158;
     --status-positive: #30d158;
@@ -878,6 +878,29 @@
 
 .user-profile-popout .profileFrameContainer_v8co33::before {
     background: none;
+}
+
+.numberBadge_lMvXrQ {
+    background-image: var(--gc-sheen);
+    box-shadow: var(--gc-rim-tile);
+    font-variant-numeric: tabular-nums;
+}
+
+.sidebarList_pog62O .numberBadge_lMvXrQ {
+    height: 20px;
+    min-width: 20px;
+    line-height: 20px;
+}
+
+.unread_TNyK-N {
+    display: none;
+}
+
+.unread_oJAkDB {
+    border-color: transparent;
+    border-radius: 999px;
+    background-image: var(--gc-tile);
+    box-shadow: var(--gc-rim-tile), 0 4px 14px rgb(0 0 0 / 0.35);
 }
 
 .wrapper_hbKzX7:not(.fullScreen_hbKzX7, .popout_hbKzX7),
