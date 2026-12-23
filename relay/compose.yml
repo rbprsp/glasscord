@@ -1,0 +1,18 @@
+services:
+  glasscord-relay:
+    image: oven/bun:1-alpine
+    container_name: glasscord-relay
+    command: ["bun", "/app/server.ts"]
+    user: bun
+    init: true
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    env_file: .env
+    ports:
+      - "127.0.0.1:3069:3069"
+    volumes:
+      - ./server.ts:/app/server.ts:ro
