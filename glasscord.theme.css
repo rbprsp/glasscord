@@ -970,6 +970,21 @@
     background-image: var(--gc-sheen);
 }
 
+.wrapper_hbKzX7:not(.fullScreen_hbKzX7, .popout_hbKzX7) .pulseGradient_BUFBam {
+    display: none;
+}
+
+.joinButton_mBjXoo .overlay-primary_F7qvhY {
+    border-color: transparent;
+    background: var(--gc-sheen), var(--gc-accent-fill);
+    box-shadow: var(--gc-rim-tile), 0 4px 14px rgb(0 0 0 / 0.35);
+    color: #fff;
+}
+
+.joinButton_mBjXoo .overlay-primary_F7qvhY:hover {
+    background: var(--gc-sheen), var(--gc-accent);
+}
+
 @keyframes gc-fade {
     from { opacity: 0; }
 }
