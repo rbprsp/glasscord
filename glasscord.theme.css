@@ -880,6 +880,96 @@
     background: none;
 }
 
+.wrapper_hbKzX7:not(.fullScreen_hbKzX7, .popout_hbKzX7),
+.wrapper_hbKzX7:not(.fullScreen_hbKzX7, .popout_hbKzX7) :is(.callContainer_hbKzX7, .root_rTsZa_),
+.channelChatWrapper_hbKzX7 {
+    background: transparent;
+}
+
+.callContainer_hbKzX7 {
+    --custom-base-tile-border-radius: 20px;
+}
+
+.wrapper_hbKzX7:not(.fullScreen_hbKzX7, .popout_hbKzX7) .gradientContainer_rTsZa_ {
+    opacity: 0.4;
+}
+
+.tile_7NOr2f {
+    background-color: transparent;
+}
+
+.user-profile-video-tile-background.background_SZIJT_ {
+    background: var(--gc-tile), color-mix(in srgb, var(--profile-gradient-primary-color) 45%, transparent);
+}
+
+.user-profile-video-tile-background.background_SZIJT_::before {
+    content: none;
+}
+
+.border_7NOr2f::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow: var(--gc-rim-tile);
+}
+
+.root_vXFZs9.singleUserRoot_vXFZs9 {
+    background: var(--gc-tile);
+    box-shadow: var(--gc-rim-tile);
+}
+
+.buttonSection_9bvEB0,
+.callContainer_hbKzX7 :is(.leftTrayIcon_hbKzX7, .rightTrayIcon_hbKzX7, .button_wIG9Rr) {
+    border-color: transparent;
+    background: var(--gc-glass);
+    -webkit-backdrop-filter: var(--gc-filter);
+    backdrop-filter: var(--gc-filter);
+    box-shadow: var(--gc-rim-tile);
+}
+
+.buttonSection_9bvEB0 {
+    border-radius: 25px;
+}
+
+.callContainer_hbKzX7 :is(.leftTrayIcon_hbKzX7, .rightTrayIcon_hbKzX7, .button_wIG9Rr) {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+}
+
+.callContainer_hbKzX7 :is(.leftTrayIcon_hbKzX7, .rightTrayIcon_hbKzX7, .button_wIG9Rr):hover {
+    background: var(--gc-tile-hover), var(--gc-glass);
+}
+
+.edgeControls_rTsZa_ {
+    gap: 8px;
+}
+
+.centerButton_K9Xq13 {
+    border-radius: 20px;
+}
+
+.attachedButton_K9Xq13 {
+    border-radius: 20px 6px 6px 20px;
+}
+
+.contextMenuNub_K9Xq13.attachedCaret_K9Xq13 {
+    border-radius: 6px 20px 20px 6px;
+}
+
+.fullRegionButton_K9Xq13 {
+    border-color: transparent;
+    border-radius: 25px;
+    box-shadow: var(--gc-rim-tile), 0 4px 14px rgb(0 0 0 / 0.35);
+}
+
+.colorable_K9Xq13.disconnect_K9Xq13 {
+    background-image: var(--gc-sheen);
+}
+
 @keyframes gc-fade {
     from { opacity: 0; }
 }
