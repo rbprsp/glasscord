@@ -309,7 +309,7 @@
 .chatContent_z_gUBg > .messagesWrapper_8AE1Qq::before {
     content: "";
     position: absolute;
-    inset: 0 0 auto;
+    inset: 0 -100vw auto 0;
     z-index: 2;
     height: calc(var(--gc-header) + 22px);
     background: linear-gradient(rgb(12 12 14 / 0.8), rgb(12 12 14 / 0.62) 60%, transparent);
