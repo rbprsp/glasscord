@@ -13,6 +13,8 @@ Dark iOS-style glass theme for Discord, made for [Vencord](https://github.com/Ve
 
 Put `glasscord.theme.css` in Vencord's themes folder and turn it on in Settings > Themes.
 
+For automatic updates, use `glasscord.online.theme.css` instead. It loads the latest theme from GitHub. Turn on only one of the two.
+
 ## Plugin
 
 GlassifyTweaks is optional. It adds custom backgrounds, switching animations and more glass effects. You need Vencord [built from source](https://docs.vencord.dev/installing/).
