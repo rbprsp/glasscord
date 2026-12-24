@@ -967,6 +967,17 @@
     background: var(--gc-tile-hover), var(--gc-glass);
 }
 
+.callContainer_hbKzX7 .streamQualityIndicator__be5Bx.button_wIG9Rr {
+    display: flex;
+    width: max-content;
+    padding-inline: 8px;
+    border-radius: 20px;
+}
+
+.callContainer_hbKzX7 .streamQualityIndicator__be5Bx.button_wIG9Rr .pill_nFH31_ {
+    background: none !important;
+}
+
 .edgeControls_rTsZa_ {
     gap: 8px;
 }
