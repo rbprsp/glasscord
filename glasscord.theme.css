@@ -968,6 +968,11 @@
     background: var(--gc-tile-hover), var(--gc-glass);
 }
 
+.callContainer_hbKzX7 :is(.leftTrayIcon_hbKzX7, .rightTrayIcon_hbKzX7) svg {
+    width: 20px;
+    height: 20px;
+}
+
 .callContainer_hbKzX7 .streamQualityIndicator__be5Bx.button_wIG9Rr {
     display: flex;
     width: max-content;
