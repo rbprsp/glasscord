@@ -984,6 +984,23 @@
     background: none !important;
 }
 
+.volumeSlider_hbKzX7.mediaBarInteractionVolume_s1cr3c {
+    margin-block: 2px 0;
+    margin-inline: 8px 0;
+    padding: 9px 12px;
+    border-radius: 999px;
+    background: var(--gc-glass);
+    -webkit-backdrop-filter: var(--gc-filter);
+    backdrop-filter: var(--gc-filter);
+    box-shadow: var(--gc-rim-tile);
+}
+
+.callContainer_hbKzX7 .volumeSlider_hbKzX7.mediaBarInteractionVolume_s1cr3c :is(.mediaBarProgress_s1cr3c, .mediaBarGrabber_s1cr3c),
+.volumeSlider_hbKzX7 .mediaBarProgress_s1cr3c::before,
+.volumeSlider_hbKzX7 .mediaBarProgress_s1cr3c::after {
+    background-color: #fff;
+}
+
 .edgeControls_rTsZa_ {
     gap: 8px;
 }
