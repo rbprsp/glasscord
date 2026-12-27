@@ -160,7 +160,7 @@ const afterRender = (action: () => void) => requestAnimationFrame(() => requestA
 export default definePlugin({
     name: "GlassifyTweaks",
     description: "Custom background, smooth switching and glass effects for Glasscord",
-    authors: [{ name: "relony", id: 0n }],
+    authors: [{ name: "relony", id: 377696457890988033n }],
     settings,
     managedStyle,
 
