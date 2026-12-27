@@ -937,6 +937,87 @@
     box-shadow: var(--gc-rim-tile);
 }
 
+.vc-voice-ping-user.vc-voice-ping-user {
+    position: relative;
+    inset: auto;
+    order: 1;
+    flex: none;
+    align-items: center;
+    transform: none;
+    height: 20px;
+    padding-inline: 8px;
+}
+
+.vc-voice-ping-user + .icons_YUoOxm {
+    position: relative;
+    height: 20px;
+    padding-inline-start: 8px;
+}
+
+.vc-voice-ping-user,
+.vc-voice-ping-user + .icons_YUoOxm {
+    isolation: isolate;
+    overflow: clip;
+}
+
+.vc-voice-ping-user::before,
+.vc-voice-ping-user + .icons_YUoOxm::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: 10px;
+    background: rgb(255 255 255 / 0.09);
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
+}
+
+.vc-voice-ping-user.vc-voice-ping-user:not(:last-child) {
+    margin-inline-start: -8px;
+    padding-inline-start: 6px;
+}
+
+.vc-voice-ping-user:not(:last-child)::before {
+    inset-inline-start: -20px;
+}
+
+.vc-voice-ping-user + .icons_YUoOxm::before {
+    inset-inline-end: -20px;
+}
+
+.vc-voice-ping-user > div {
+    min-width: 24px;
+    line-height: 16px;
+    text-align: center;
+}
+
+.vc-voice-ping-user + .icons_YUoOxm .iconGroup_YUoOxm {
+    gap: 6px;
+}
+
+.vc-voice-ping-user + .icons_YUoOxm .icon_YUoOxm {
+    width: 14px;
+    height: 14px;
+}
+
+.vc-voice-ping-user + .icons_YUoOxm .badgeWrapper_wE-IXX {
+    order: -1;
+}
+
+.vc-voice-ping-user + .icons_YUoOxm .badge_4guu7- {
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--channels-default);
+}
+
+.vc-voice-ping-user .vc-voice-ping-good {
+    color: var(--channels-default);
+}
+
+.vc-voice-ping-user:hover .vc-voice-ping-good {
+    color: var(--text-feedback-positive);
+}
+
 .root_vXFZs9.singleUserRoot_vXFZs9 {
     background: var(--gc-tile);
     box-shadow: var(--gc-rim-tile);
