@@ -278,6 +278,69 @@
     --scrollbar-thin-thumb: rgb(0 0 0 / 0.25);
 }
 
+.theme-light .vc-shiki-root[style*="color: rgb(212, 212, 212)"] {
+    overflow: hidden;
+    border-radius: 12px;
+    background: #e6e6eb !important;
+    color: #1c1c1e !important;
+}
+
+.theme-light .vc-shiki-root[style*="color: rgb(212, 212, 212)"] [style*="color: rgb(212, 212, 212)"],
+.theme-light .vc-shiki-root[style*="color: rgb(212, 212, 212)"] [style*="color: rgb(200, 200, 200)"] {
+    color: #1c1c1e !important;
+}
+
+.theme-light .vc-shiki-root[style*="color: rgb(212, 212, 212)"] [style*="color: rgb(156, 220, 254)"],
+.theme-light .vc-shiki-root[style*="color: rgb(212, 212, 212)"] [style*="color: rgb(103, 150, 230)"] {
+    color: #0451a5 !important;
+}
+
+.theme-light .vc-shiki-root[style*="color: rgb(212, 212, 212)"] [style*="color: rgb(206, 145, 120)"] {
+    color: #a31515 !important;
+}
+
+.theme-light .vc-shiki-root[style*="color: rgb(212, 212, 212)"] [style*="color: rgb(86, 156, 214)"] {
+    color: #0000ff !important;
+}
+
+.theme-light .vc-shiki-root[style*="color: rgb(212, 212, 212)"] [style*="color: rgb(181, 206, 168)"] {
+    color: #087048 !important;
+}
+
+.theme-light .vc-shiki-root[style*="color: rgb(212, 212, 212)"] [style*="color: rgb(106, 153, 85)"] {
+    color: #007000 !important;
+}
+
+.theme-light .vc-shiki-root[style*="color: rgb(212, 212, 212)"] [style*="color: rgb(197, 134, 192)"] {
+    color: #a000c8 !important;
+}
+
+.theme-light .vc-shiki-root[style*="color: rgb(212, 212, 212)"] [style*="color: rgb(220, 220, 170)"] {
+    color: #795e26 !important;
+}
+
+.theme-light .vc-shiki-root[style*="color: rgb(212, 212, 212)"] [style*="color: rgb(78, 201, 176)"] {
+    color: #1f6a80 !important;
+}
+
+.theme-light .vc-shiki-root[style*="color: rgb(212, 212, 212)"] [style*="color: rgb(79, 193, 255)"] {
+    color: #0063ab !important;
+}
+
+.theme-light .vc-shiki-root[style*="color: rgb(212, 212, 212)"] [style*="color: rgb(215, 186, 125)"],
+.theme-light .vc-shiki-root[style*="color: rgb(212, 212, 212)"] [style*="color: rgb(128, 128, 128)"] {
+    color: #800000 !important;
+}
+
+.theme-light .vc-shiki-root[style*="color: rgb(212, 212, 212)"] [style*="color: rgb(209, 105, 105)"],
+.theme-light .vc-shiki-root[style*="color: rgb(212, 212, 212)"] [style*="color: rgb(100, 102, 149)"] {
+    color: #811f3f !important;
+}
+
+.theme-light .vc-shiki-root[style*="color: rgb(212, 212, 212)"] [style*="color: rgb(244, 71, 71)"] {
+    color: #b82a2a !important;
+}
+
 ::selection {
     background: rgb(10 132 255 / 0.45);
 }
