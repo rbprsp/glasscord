@@ -661,12 +661,24 @@
 }
 
 .audioButtonParent_gKpIZP {
+    position: relative;
     border-radius: 16px;
 }
 
+.audioButtonParent_gKpIZP.hasColorGlow_gKpIZP {
+    background-color: var(--custom-nameplate-neutral, transparent);
+}
+
+.audioButtonParent_gKpIZP:hover {
+    background-image: var(--gc-tile-hover);
+}
+
 .buttons_g6VwXp .audioButtonParent_gKpIZP .button_Y-8oZW {
+    margin: 0;
     border-radius: 16px;
-    background: transparent;
+    background: none !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
     box-shadow: none;
 }
 
