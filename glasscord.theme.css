@@ -1064,20 +1064,25 @@
     padding-inline: 8px;
 }
 
-.vc-voice-ping-user + .icons_YUoOxm {
+.icons_YUoOxm.icons_YUoOxm {
     position: relative;
+    gap: 6px;
     height: 20px;
-    padding-inline-start: 8px;
+    padding-inline: 8px;
+}
+
+.vc-voice-ping-user + .icons_YUoOxm.icons_YUoOxm {
+    padding-inline-end: 0;
 }
 
 .vc-voice-ping-user,
-.vc-voice-ping-user + .icons_YUoOxm {
+.icons_YUoOxm {
     isolation: isolate;
     overflow: clip;
 }
 
 .vc-voice-ping-user::before,
-.vc-voice-ping-user + .icons_YUoOxm::before {
+.icons_YUoOxm::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -1106,20 +1111,24 @@
     text-align: center;
 }
 
-.vc-voice-ping-user + .icons_YUoOxm .iconGroup_YUoOxm {
+.icons_YUoOxm .iconGroup_YUoOxm {
     gap: 6px;
 }
 
-.vc-voice-ping-user + .icons_YUoOxm .icon_YUoOxm {
+.icons_YUoOxm .icon_YUoOxm {
     width: 14px;
     height: 14px;
 }
 
-.vc-voice-ping-user + .icons_YUoOxm .badgeWrapper_wE-IXX {
+.icons_YUoOxm .gameIcon_YUoOxm {
+    border-radius: 4px;
+}
+
+.icons_YUoOxm .badgeWrapper_wE-IXX {
     order: -1;
 }
 
-.vc-voice-ping-user + .icons_YUoOxm .badge_4guu7- {
+.icons_YUoOxm .badge_4guu7- {
     padding: 0;
     background: none;
     box-shadow: none;
