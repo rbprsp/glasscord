@@ -543,6 +543,7 @@
 .reaction_MmKct8,
 .reaction_UNkajC,
 .topPill_6zZYhF .selected_6zZYhF.item_6zZYhF,
+.tabActive_ve0N80.tab_ve0N80,
 .toolbar_ybUK7Z .clickable_ybUK7Z,
 .attachButton_2x8-Qn,
 .buttons_2x8-Qn,
@@ -650,6 +651,24 @@
     display: none;
 }
 
+.tabBar_lg7KTV.tabBar_lg7KTV {
+    position: absolute;
+    inset: 0 0 0 107px;
+}
+
+.tab_ve0N80.tab_ve0N80 {
+    height: 24px;
+    border-radius: 12px;
+}
+
+[data-gc-together] .tabBar_lg7KTV.tabBar_lg7KTV {
+    left: 145px;
+}
+
+.full-motion .tabBar_lg7KTV {
+    transition: left 400ms var(--gc-settle);
+}
+
 .winButtons_3zSH5d {
     gap: 0;
     padding-inline-end: 8px;
@@ -731,7 +750,7 @@
 #vc-friendcount,
 #vc-guildcount {
     position: fixed;
-    top: 5px;
+    top: calc((var(--custom-app-top-bar-height, 32px) - 22px) / 2);
     height: 22px;
     margin: 0;
     color: light-dark(rgb(0 0 0 / 0.7), rgb(255 255 255 / 0.55)) !important;
@@ -816,7 +835,7 @@
 }
 
 #vc-friendcount {
-    top: 6px;
+    top: calc((var(--custom-app-top-bar-height, 32px) - 20px) / 2);
     left: 65px;
     width: 48px !important;
     overflow: hidden;
@@ -1368,6 +1387,10 @@
     .full-motion #vc-friendcount,
     .full-motion #vc-guildcount {
         transition: color 200ms ease-out;
+    }
+
+    .full-motion .tabBar_lg7KTV {
+        transition: none;
     }
 }
 
