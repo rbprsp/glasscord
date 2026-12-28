@@ -1,6 +1,6 @@
 # Glasscord
 
-Dark iOS-style glass theme for Discord, made for [Vencord](https://github.com/Vendicated/Vencord).
+Dark and light iOS-style glass theme for Discord, made for [Vencord](https://github.com/Vendicated/Vencord).
 
 ![Server channel](screenshots/chat.png)
 

@@ -1,18 +1,18 @@
 /**
  * @name Glasscord
- * @description iOS-style liquid glass for Discord. Dark, fluid, built for high refresh rates.
+ * @description iOS-style liquid glass for Discord. Dark and light, fluid, built for high refresh rates.
  * @author relony
- * @version 3.3.0
+ * @version 3.4.0
  */
 
 :root {
-    --gc-background: #000;
+    --gc-background: light-dark(#fff, #000);
     --gc-dim: 0.75;
     --gc-wallpaper-dim: 0.1;
 
     --gc-accent: #0a84ff;
     --gc-accent-fill: #0071e3;
-    --gc-accent-text: #7cc0ff;
+    --gc-accent-text: light-dark(#0055b0, #7cc0ff);
 
     --gc-blur: 24px;
     --gc-gap: 8px;
@@ -31,25 +31,26 @@
     --gc-wall-h: max(100vh, 62.5vw);
     --gc-wall-x: calc((100vw - var(--gc-wall-w)) / 2);
     --gc-wall-y: calc((100vh - var(--gc-wall-h)) / 2);
-    --gc-frosted: linear-gradient(rgb(0 0 0 / var(--gc-dim)) 0 0) padding-box, var(--gc-frost) 0 0 / var(--gc-wall-w) var(--gc-wall-h) no-repeat padding-box;
+    --gc-frosted: linear-gradient(light-dark(rgb(255 255 255 / calc(0.7 + var(--gc-dim) * 0.25)), rgb(0 0 0 / var(--gc-dim))) 0 0) padding-box, var(--gc-frost) 0 0 / var(--gc-wall-w) var(--gc-wall-h) no-repeat padding-box;
 
-    --gc-pane: linear-gradient(155deg, rgb(255 255 255 / 0.13), rgb(255 255 255 / 0.06) 38%, rgb(255 255 255 / 0.085)) padding-box, var(--gc-frosted), var(--gc-pane-rim) border-box;
-    --gc-pane-chat: linear-gradient(155deg, rgb(255 255 255 / 0.075), rgb(255 255 255 / 0.035) 30%, rgb(255 255 255 / 0.05)) padding-box, var(--gc-frosted), var(--gc-pane-rim) border-box;
-    --gc-pane-rim: linear-gradient(150deg, rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.16) 22%, rgb(255 255 255 / 0.09) 65%, rgb(255 255 255 / 0.3));
+    --gc-pane: linear-gradient(155deg, light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.13)), light-dark(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.06)) 38%, light-dark(rgb(255 255 255 / 0.35), rgb(255 255 255 / 0.085))) padding-box, var(--gc-frosted), var(--gc-pane-rim) border-box;
+    --gc-pane-chat: linear-gradient(155deg, light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.075)), light-dark(rgb(255 255 255 / 0.35), rgb(255 255 255 / 0.035)) 30%, light-dark(rgb(255 255 255 / 0.45), rgb(255 255 255 / 0.05))) padding-box, var(--gc-frosted), var(--gc-pane-rim) border-box;
+    --gc-pane-rim: linear-gradient(150deg, light-dark(rgb(255 255 255 / 1), rgb(255 255 255 / 0.55)), light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.16)) 22%, light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.09)) 65%, light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.3)));
 
-    --gc-tile: linear-gradient(150deg, rgb(255 255 255 / 0.17), rgb(255 255 255 / 0.07) 50%, rgb(255 255 255 / 0.11));
-    --gc-tile-hover: linear-gradient(150deg, rgb(255 255 255 / 0.28), rgb(255 255 255 / 0.14) 50%, rgb(255 255 255 / 0.2));
+    --gc-tile: linear-gradient(150deg, light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.17)), light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.07)) 50%, light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.11)));
+    --gc-tile-hover: linear-gradient(150deg, light-dark(rgb(255 255 255 / 1), rgb(255 255 255 / 0.28)), light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.14)) 50%, light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.2)));
     --gc-sheen: linear-gradient(180deg, rgb(255 255 255 / 0.16), transparent 60%);
 
-    --gc-glass: linear-gradient(155deg, rgb(255 255 255 / 0.15), rgb(255 255 255 / 0.05) 45%, rgb(255 255 255 / 0.09)), linear-gradient(rgb(20 20 23 / 0.74) 0 0);
+    --gc-glass: linear-gradient(155deg, light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.15)), light-dark(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.05)) 45%, light-dark(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.09))), linear-gradient(light-dark(rgb(244 244 248 / 0.74), rgb(20 20 23 / 0.74)) 0 0);
     --gc-filter: blur(var(--gc-blur)) saturate(1.9) brightness(1.12);
-    --gc-solid: #1c1c1f;
+    --gc-solid: light-dark(#f7f7fa, #1c1c1f);
     --gc-composer: 58px;
     --gc-header: 49px;
 
-    --gc-line: rgb(255 255 255 / 0.09);
-    --gc-rim-tile: inset 0 0 0 1px rgb(255 255 255 / 0.08), inset 1px 1px 0.5px -0.4px rgb(255 255 255 / 0.42), inset -1px -1px 0.5px -0.4px rgb(255 255 255 / 0.18);
-    --gc-shadow: 0 18px 48px rgb(0 0 0 / 0.55), 0 2px 8px rgb(0 0 0 / 0.35);
+    --gc-line: light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.09));
+    --gc-rim-tile: inset 0 0 0 1px light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.08)), inset 1px 1px 0.5px -0.4px light-dark(rgb(255 255 255 / 1), rgb(255 255 255 / 0.42)), inset -1px -1px 0.5px -0.4px light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.18));
+    --gc-lift: 0 4px 14px light-dark(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.35));
+    --gc-shadow: 0 18px 48px light-dark(rgb(0 0 0 / 0.2), rgb(0 0 0 / 0.55)), 0 2px 8px light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.35));
 
     --gc-spring: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.121, 1.149 24.3%, 1.159, 1.163, 1.161, 1.154 29.9%, 1.129 32.8%, 1.051 39.6%, 1.017 43.1%, 0.991, 0.977 51%, 0.974 53.8%, 0.975 57.1%, 0.997 69.8%, 1.003 76.9%, 1);
     --gc-settle: linear(0, 0.045 3%, 0.16 7%, 0.445 15%, 0.66 23%, 0.805 31%, 0.9 40%, 0.955 51%, 0.985 65%, 1);
@@ -59,7 +60,8 @@
     --custom-app-panels-height: 0px;
 }
 
-.theme-dark {
+.theme-dark,
+.theme-light {
     --font-primary: var(--gc-font);
     --font-display: var(--gc-font);
     --font-headline: var(--gc-font);
@@ -69,18 +71,59 @@
     --radius-md: 18px;
     --radius-lg: 24px;
 
-    --background-base-lowest: #0a0a0b;
-    --background-base-lower: #111113;
-    --background-base-low: #161618;
     --background-surface-high: var(--gc-solid);
-    --background-surface-higher: #26262a;
-    --background-surface-highest: #303035;
-    --app-frame-background: #0a0a0b;
     --app-frame-border: transparent;
     --chat-background-default: transparent;
     --custom-channel-members-bg: transparent;
-    --modal-background: #161618;
     --modal-footer-background: transparent;
+
+    --border-subtle: var(--gc-line);
+    --border-muted: var(--gc-line);
+    --border-focus: var(--gc-accent);
+
+    --text-link: var(--gc-accent-text);
+    --text-brand: var(--gc-accent-text);
+
+    --background-brand: var(--gc-accent-fill);
+    --brand-500: var(--gc-accent-fill);
+    --control-brand-foreground: var(--gc-accent-text);
+    --control-brand-foreground-new: var(--gc-accent);
+    --control-primary-background-default: var(--gc-accent-fill);
+    --control-primary-background-hover: #0068d1;
+    --control-primary-background-active: #005bb8;
+    --control-primary-border-default: rgb(255 255 255 / 0.14);
+    --control-primary-border-hover: rgb(255 255 255 / 0.14);
+    --control-primary-border-active: rgb(255 255 255 / 0.14);
+
+    --badge-notification-background: #5a5a62;
+
+    --input-border-active: var(--gc-accent);
+
+    --switch-background-selected-default: #30d158;
+    --switch-background-selected-hover: #2bc04f;
+    --switch-border-default: transparent;
+    --switch-border-hover: transparent;
+    --switch-border-selected-default: transparent;
+    --switch-border-selected-hover: transparent;
+    --switch-thumb-background-default: #fff;
+    --switch-thumb-background-selected-default: #fff;
+
+    --scrollbar-auto-track: transparent;
+    --scrollbar-thin-track: transparent;
+
+    --shadow-high: var(--gc-shadow);
+}
+
+.theme-dark {
+    color-scheme: dark;
+
+    --background-base-lowest: #0a0a0b;
+    --background-base-lower: #111113;
+    --background-base-low: #161618;
+    --background-surface-higher: #26262a;
+    --background-surface-highest: #303035;
+    --app-frame-background: #0a0a0b;
+    --modal-background: #161618;
     --card-background-default: rgb(255 255 255 / 0.1);
     --background-scrim: rgb(0 0 0 / 0.5);
     --background-code: rgb(0 0 0 / 0.45);
@@ -94,19 +137,14 @@
     --interactive-background-selected: rgb(255 255 255 / 0.14);
     --message-background-hover: rgb(255 255 255 / 0.035);
 
-    --border-subtle: var(--gc-line);
-    --border-muted: var(--gc-line);
     --border-normal: rgb(255 255 255 / 0.12);
     --border-strong: rgb(255 255 255 / 0.2);
-    --border-focus: var(--gc-accent);
 
     --text-strong: #fff;
     --text-default: #f2f2f5;
     --text-subtle: #d2d2d8;
     --text-muted: #c0c0c9;
     --chat-text-muted: #c0c0c9;
-    --text-link: var(--gc-accent-text);
-    --text-brand: var(--gc-accent-text);
     --channels-default: #d2d2d8;
     --channel-icon: #b4b4bd;
     --icon-strong: #fff;
@@ -122,16 +160,6 @@
     --input-placeholder-text-default: #b4b4bd;
     --channel-text-area-placeholder: #b4b4bd;
 
-    --background-brand: var(--gc-accent-fill);
-    --brand-500: var(--gc-accent-fill);
-    --control-brand-foreground: var(--gc-accent-text);
-    --control-brand-foreground-new: var(--gc-accent);
-    --control-primary-background-default: var(--gc-accent-fill);
-    --control-primary-background-hover: #0068d1;
-    --control-primary-background-active: #005bb8;
-    --control-primary-border-default: rgb(255 255 255 / 0.14);
-    --control-primary-border-hover: rgb(255 255 255 / 0.14);
-    --control-primary-border-active: rgb(255 255 255 / 0.14);
     --control-secondary-background-default: rgb(255 255 255 / 0.1);
     --control-secondary-background-hover: rgb(255 255 255 / 0.15);
     --control-secondary-background-active: rgb(255 255 255 / 0.2);
@@ -143,7 +171,6 @@
     --mention-foreground: #a9d5ff;
     --message-mentioned-background-default: rgb(255 159 10 / 0.1);
     --message-mentioned-background-hover: rgb(255 159 10 / 0.14);
-    --badge-notification-background: #5a5a62;
 
     --status-online: #30d158;
     --status-positive: #30d158;
@@ -160,42 +187,111 @@
     --input-background-default: rgb(255 255 255 / 0.07);
     --input-border-default: rgb(255 255 255 / 0.08);
     --input-border-hover: rgb(255 255 255 / 0.16);
-    --input-border-active: var(--gc-accent);
 
     --switch-background-default: rgb(255 255 255 / 0.18);
     --switch-background-hover: rgb(255 255 255 / 0.24);
-    --switch-background-selected-default: #30d158;
-    --switch-background-selected-hover: #2bc04f;
-    --switch-border-default: transparent;
-    --switch-border-hover: transparent;
-    --switch-border-selected-default: transparent;
-    --switch-border-selected-hover: transparent;
-    --switch-thumb-background-default: #fff;
-    --switch-thumb-background-selected-default: #fff;
 
     --slider-track-background: rgb(255 255 255 / 0.18);
     --scrollbar-auto-thumb: rgb(255 255 255 / 0.2);
-    --scrollbar-auto-track: transparent;
     --scrollbar-thin-thumb: rgb(255 255 255 / 0.2);
-    --scrollbar-thin-track: transparent;
+}
 
-    --shadow-high: var(--gc-shadow);
+.theme-light {
+    color-scheme: light;
+
+    --background-base-lowest: #ececf1;
+    --background-base-lower: #f4f4f8;
+    --background-base-low: #fafafc;
+    --background-surface-higher: #fff;
+    --background-surface-highest: #fff;
+    --app-frame-background: #ececf1;
+    --modal-background: #f7f7fa;
+    --card-background-default: rgb(255 255 255 / 0.6);
+    --background-scrim: rgb(0 0 0 / 0.3);
+    --background-code: rgb(0 0 0 / 0.06);
+
+    --background-mod-muted: rgb(0 0 0 / 0.03);
+    --background-mod-subtle: rgb(0 0 0 / 0.05);
+    --background-mod-normal: rgb(0 0 0 / 0.08);
+    --background-mod-strong: rgb(0 0 0 / 0.13);
+    --interactive-background-hover: rgb(0 0 0 / 0.05);
+    --interactive-background-active: rgb(0 0 0 / 0.09);
+    --interactive-background-selected: rgb(0 0 0 / 0.1);
+    --message-background-hover: rgb(0 0 0 / 0.03);
+
+    --border-normal: rgb(0 0 0 / 0.12);
+    --border-strong: rgb(0 0 0 / 0.2);
+
+    --text-strong: #000;
+    --text-default: #1c1c1e;
+    --text-subtle: #3a3a3f;
+    --text-muted: #505057;
+    --chat-text-muted: #505057;
+    --channels-default: #3a3a3f;
+    --channel-icon: #505057;
+    --icon-strong: #000;
+    --icon-default: #1c1c1e;
+    --icon-subtle: #3a3a3f;
+    --icon-muted: #505057;
+    --interactive-text-default: #3a3a3f;
+    --interactive-text-hover: #000;
+    --interactive-text-active: #000;
+    --interactive-icon-default: #2c2c30;
+    --interactive-icon-hover: #000;
+    --interactive-icon-active: #000;
+    --input-placeholder-text-default: #55555d;
+    --channel-text-area-placeholder: #55555d;
+
+    --control-secondary-background-default: rgb(0 0 0 / 0.06);
+    --control-secondary-background-hover: rgb(0 0 0 / 0.1);
+    --control-secondary-background-active: rgb(0 0 0 / 0.14);
+    --control-secondary-border-default: rgb(0 0 0 / 0.06);
+    --control-secondary-border-hover: rgb(0 0 0 / 0.09);
+    --control-secondary-border-active: rgb(0 0 0 / 0.09);
+
+    --mention-background: rgb(10 132 255 / 0.16);
+    --mention-foreground: #004a99;
+    --message-mentioned-background-default: rgb(255 159 10 / 0.16);
+    --message-mentioned-background-hover: rgb(255 159 10 / 0.22);
+
+    --status-online: #28a745;
+    --status-positive: #28a745;
+    --status-speaking: #28a745;
+    --status-warning: #e08600;
+    --status-danger: #e5342a;
+    --icon-status-online: #28a745;
+    --icon-status-idle: #e08600;
+    --icon-status-dnd: #e5342a;
+    --text-feedback-critical: #b01810;
+    --text-feedback-positive: #0b6428;
+    --text-feedback-warning: #7d4400;
+
+    --input-background-default: rgb(255 255 255 / 0.6);
+    --input-border-default: rgb(0 0 0 / 0.1);
+    --input-border-hover: rgb(0 0 0 / 0.2);
+
+    --switch-background-default: rgb(0 0 0 / 0.16);
+    --switch-background-hover: rgb(0 0 0 / 0.22);
+
+    --slider-track-background: rgb(0 0 0 / 0.14);
+    --scrollbar-auto-thumb: rgb(0 0 0 / 0.25);
+    --scrollbar-thin-thumb: rgb(0 0 0 / 0.25);
 }
 
 ::selection {
     background: rgb(10 132 255 / 0.45);
 }
 
-.bg_Fd0FEH.theme-dark {
+.bg_Fd0FEH:is(.theme-dark, .theme-light) {
     background:
-        linear-gradient(90deg, rgb(0 0 0 / 0.4) 64px, transparent 180px),
-        linear-gradient(rgb(0 0 0 / var(--gc-wallpaper-dim)) 0 0),
+        linear-gradient(90deg, light-dark(rgb(255 255 255 / 0.3), rgb(0 0 0 / 0.4)) 64px, transparent 180px),
+        linear-gradient(light-dark(rgb(255 255 255 / calc(0.6 + var(--gc-wallpaper-dim) * 0.4)), rgb(0 0 0 / var(--gc-wallpaper-dim))) 0 0),
         var(--gc-image) center / var(--gc-wall-w) var(--gc-wall-h) no-repeat,
         var(--gc-background);
 }
 
 .base_pog62O,
-.base_pog62O .theme-dark {
+.base_pog62O :is(.theme-dark, .theme-light) {
     --background-base-lowest: transparent;
     --background-base-lower: transparent;
     --background-base-low: transparent;
@@ -250,7 +346,7 @@
     z-index: 2;
     padding: 1px;
     border-radius: inherit;
-    --gc-rim-light: conic-gradient(from var(--gc-light), rgb(255 255 255 / 0.75), rgb(255 255 255 / 0.2) 45deg, rgb(255 255 255 / 0.1) 120deg, rgb(255 255 255 / 0.4) 180deg, rgb(255 255 255 / 0.1) 240deg, rgb(255 255 255 / 0.2) 315deg, rgb(255 255 255 / 0.75));
+    --gc-rim-light: conic-gradient(from var(--gc-light), light-dark(rgb(255 255 255 / 1), rgb(255 255 255 / 0.75)), light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.2)) 45deg, light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.1)) 120deg, light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.4)) 180deg, light-dark(rgb(0 0 0 / 0.08), rgb(255 255 255 / 0.1)) 240deg, light-dark(rgb(255 255 255 / 0.7), rgb(255 255 255 / 0.2)) 315deg, light-dark(rgb(255 255 255 / 1), rgb(255 255 255 / 0.75)));
 
     background: var(--gc-rim-light);
     -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -312,7 +408,7 @@
     inset: 0 -100vw auto 0;
     z-index: 2;
     height: calc(var(--gc-header) + 22px);
-    background: linear-gradient(rgb(12 12 14 / 0.8), rgb(12 12 14 / 0.62) 60%, transparent);
+    background: linear-gradient(light-dark(rgb(246 246 249 / 0.8), rgb(12 12 14 / 0.8)), light-dark(rgb(246 246 249 / 0.62), rgb(12 12 14 / 0.62)) 60%, transparent);
     -webkit-backdrop-filter: blur(14px) saturate(1.6);
     backdrop-filter: blur(14px) saturate(1.6);
     -webkit-mask: linear-gradient(#000 62%, transparent);
@@ -332,6 +428,7 @@
     background: var(--gc-glass);
     -webkit-backdrop-filter: var(--gc-filter);
     backdrop-filter: var(--gc-filter);
+    box-shadow: 0 0 0 1px light-dark(rgb(0 0 0 / 0.07), transparent), 0 2px 8px light-dark(rgb(0 0 0 / 0.08), transparent);
 }
 
 .chatGradient_8AE1Qq {
@@ -376,13 +473,13 @@
 .modal__F9ieB {
     border: 0;
     border-radius: 32px;
-    background: linear-gradient(155deg, rgb(255 255 255 / 0.11), rgb(255 255 255 / 0.035) 40%, rgb(255 255 255 / 0.06)), linear-gradient(rgb(16 16 18 / 0.72) 0 0);
+    background: linear-gradient(155deg, light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.11)), light-dark(rgb(255 255 255 / 0.15), rgb(255 255 255 / 0.035)) 40%, light-dark(rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.06))), linear-gradient(light-dark(rgb(244 244 248 / 0.8), rgb(16 16 18 / 0.72)) 0 0);
     -webkit-backdrop-filter: blur(40px) saturate(1.9);
     backdrop-filter: blur(40px) saturate(1.9);
     box-shadow: var(--gc-shadow);
 }
 
-.modal__F9ieB .theme-dark {
+.modal__F9ieB :is(.theme-dark, .theme-light) {
     --background-base-lowest: transparent;
     --background-base-lower: transparent;
     --background-base-low: transparent;
@@ -397,7 +494,7 @@
 .cooldownWrapper_bbCgC2 {
     padding: 3px 10px;
     border-radius: 12px;
-    background: rgb(38 38 42 / 0.94);
+    background: light-dark(rgb(250 250 252 / 0.94), rgb(38 38 42 / 0.94));
 }
 
 .buttonsInner_SY_P2T.popover_DpHsW6.popover_DpHsW6 {
@@ -406,12 +503,12 @@
     background: var(--gc-glass);
     -webkit-backdrop-filter: var(--gc-filter);
     backdrop-filter: var(--gc-filter);
-    box-shadow: 0 6px 18px rgb(0 0 0 / 0.45) !important;
+    box-shadow: 0 6px 18px light-dark(rgb(0 0 0 / 0.16), rgb(0 0 0 / 0.45)) !important;
 }
 
 .contentWrapper_58b0l2 {
-    --background-base-lower: rgb(0 0 0 / 0.2);
-    --background-base-low: rgb(255 255 255 / 0.12);
+    --background-base-lower: light-dark(rgb(0 0 0 / 0.05), rgb(0 0 0 / 0.2));
+    --background-base-low: light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.12));
 
     border: 0;
     border-radius: 20px;
@@ -423,7 +520,7 @@
 }
 
 .contentWrapper_58b0l2 .header_6c9R7U {
-    background: rgb(34 34 37 / 0.94);
+    background: light-dark(rgb(246 246 249 / 0.94), rgb(34 34 37 / 0.94));
 }
 
 .hasText_F7qvhY,
@@ -442,7 +539,7 @@
 .searchBar_uNafB1,
 .container_0PLWhS,
 .active_xyJHva.item_xyJHva,
-.theme-dark .wrapper_jsxF_b,
+:is(.theme-dark, .theme-light) .wrapper_jsxF_b,
 .reaction_MmKct8,
 .reaction_UNkajC,
 .topPill_6zZYhF .selected_6zZYhF.item_6zZYhF,
@@ -474,12 +571,12 @@
 .addFriend_zrUwGA {
     border-color: transparent;
     background-image: var(--gc-sheen);
-    box-shadow: var(--gc-rim-tile), 0 4px 14px rgb(0 0 0 / 0.35);
+    box-shadow: var(--gc-rim-tile), var(--gc-lift);
 }
 
 .reaction_MmKct8.reactionMe_MmKct8,
 .reaction_UNkajC.reactionMe_UNkajC {
-    background: var(--gc-sheen), rgb(10 132 255 / 0.55);
+    background: var(--gc-sheen), light-dark(rgb(10 132 255 / 0.28), rgb(10 132 255 / 0.55));
 }
 
 .toolbar_ybUK7Z .clickable_ybUK7Z,
@@ -593,7 +690,7 @@
     width: 16px;
     height: 16px;
     border-radius: 50%;
-    background: rgb(255 255 255 / 0.28);
+    background: light-dark(rgb(0 0 0 / 0.24), rgb(255 255 255 / 0.28));
     box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 0.25), inset 0 1px 1px rgb(255 255 255 / 0.4);
     transition: background-color 500ms ease-in-out, filter 250ms ease-out;
 }
@@ -637,7 +734,7 @@
     top: 5px;
     height: 22px;
     margin: 0;
-    color: rgb(255 255 255 / 0.55) !important;
+    color: light-dark(rgb(0 0 0 / 0.7), rgb(255 255 255 / 0.55)) !important;
     -webkit-app-region: no-drag;
 }
 
@@ -648,7 +745,7 @@
 .vc-ranb-button.vc-ranb-button:hover,
 #vc-friendcount:hover,
 #vc-guildcount:hover {
-    color: #fff !important;
+    color: light-dark(#000, #fff) !important;
 }
 
 .vc-ranb-button.vc-ranb-button {
@@ -671,9 +768,9 @@
     inset: 50% auto auto calc(100% + 2px);
     padding: 3px 10px;
     border-radius: 12px;
-    background: linear-gradient(rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.04)), rgb(28 28 31 / 0.96);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14), 0 2px 8px rgb(0 0 0 / 0.3);
-    color: #fff;
+    background: linear-gradient(rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.04)), light-dark(rgb(250 250 252 / 0.96), rgb(28 28 31 / 0.96));
+    box-shadow: inset 0 0 0 1px light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.14)), 0 2px 8px light-dark(rgb(0 0 0 / 0.14), rgb(0 0 0 / 0.3));
+    color: light-dark(#1c1c1e, #fff);
     font-size: 13px;
     font-weight: 500;
     line-height: 18px;
@@ -799,7 +896,7 @@
 
 .folderGroup_RTMSuZ .folderPreviewWrapper_RTMSuZ,
 .folderGroupBackground_RTMSuZ.folderGroupBackground_RTMSuZ.folderGroupBackground_RTMSuZ {
-    background: var(--gc-tile), linear-gradient(color-mix(in srgb, var(--custom-folder-color, #808088) 22%, rgb(16 16 18 / 0.82)) 0 0);
+    background: var(--gc-tile), linear-gradient(color-mix(in srgb, var(--custom-folder-color, #808088) 22%, light-dark(rgb(250 250 252 / 0.82), rgb(16 16 18 / 0.82))) 0 0);
 }
 
 .folderGroup_RTMSuZ .folderPreviewWrapper_RTMSuZ {
@@ -831,7 +928,7 @@
 .membersWrap_86es0b {
     margin: 8px 8px 8px 0;
     border-radius: 20px;
-    background: linear-gradient(150deg, rgb(255 255 255 / 0.1), rgb(255 255 255 / 0.02) 45%, rgb(255 255 255 / 0.06));
+    background: linear-gradient(150deg, light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.1)), light-dark(rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.02)) 45%, light-dark(rgb(255 255 255 / 0.35), rgb(255 255 255 / 0.06)));
     box-shadow: var(--gc-rim-tile);
     overflow: hidden;
 }
@@ -900,7 +997,7 @@
     border-color: transparent;
     border-radius: 999px;
     background-image: var(--gc-tile);
-    box-shadow: var(--gc-rim-tile), 0 4px 14px rgb(0 0 0 / 0.35);
+    box-shadow: var(--gc-rim-tile), var(--gc-lift);
 }
 
 .wrapper_hbKzX7:not(.fullScreen_hbKzX7, .popout_hbKzX7),
@@ -967,8 +1064,8 @@
     inset: 0;
     z-index: -1;
     border-radius: 10px;
-    background: rgb(255 255 255 / 0.09);
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16);
+    background: light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.09));
+    box-shadow: inset 0 0 0 1px light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.16));
 }
 
 .vc-voice-ping-user.vc-voice-ping-user:not(:last-child) {
@@ -1072,7 +1169,7 @@
 .callContainer_hbKzX7 .volumeSlider_hbKzX7.mediaBarInteractionVolume_s1cr3c :is(.mediaBarProgress_s1cr3c, .mediaBarGrabber_s1cr3c),
 .volumeSlider_hbKzX7 .mediaBarProgress_s1cr3c::before,
 .volumeSlider_hbKzX7 .mediaBarProgress_s1cr3c::after {
-    background-color: #fff;
+    background-color: light-dark(#1c1c1e, #fff);
 }
 
 .edgeControls_rTsZa_ {
@@ -1108,7 +1205,7 @@
 .joinButton_mBjXoo .overlay-primary_F7qvhY {
     border-color: transparent;
     background: var(--gc-sheen), var(--gc-accent-fill);
-    box-shadow: var(--gc-rim-tile), 0 4px 14px rgb(0 0 0 / 0.35);
+    box-shadow: var(--gc-rim-tile), var(--gc-lift);
     color: #fff;
 }
 
@@ -1224,7 +1321,7 @@
     .root__KoJTP,
     .container_dvN-MP,
     .modal__F9ieB {
-        background: #161618;
+        background: var(--modal-background);
         -webkit-backdrop-filter: none;
         backdrop-filter: none;
     }
