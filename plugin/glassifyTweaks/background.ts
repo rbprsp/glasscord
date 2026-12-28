@@ -5,6 +5,7 @@
  */
 
 import * as DataStore from "@api/DataStore";
+import { managedStyleRootNode } from "@api/Styles";
 
 const LONGEST = 2560;
 const FROST = { longest: 640, zoom: 1.05 };
@@ -128,7 +129,7 @@ export async function removePicture() {
 
 export async function start(view: () => View) {
     const element = style = document.createElement("style");
-    document.head.append(element);
+    managedStyleRootNode.append(element);
     show(view());
 
     const saved = await DataStore.get<Background>(KEY);
