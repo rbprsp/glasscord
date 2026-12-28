@@ -91,7 +91,8 @@ async function buildLens(element: HTMLElement) {
         <feDisplacementMap in="clear" in2="map" scale="${bezel * 3}" xChannelSelector="R" yChannelSelector="B" result="bent"/>
         <feGaussianBlur in="SourceGraphic" stdDeviation="20" result="frost"/>
         <feColorMatrix in="frost" type="saturate" values="1.7" result="rich"/>
-        <feComponentTransfer in="rich" result="dim"><feFuncR type="linear" slope="0.36"/><feFuncG type="linear" slope="0.36"/><feFuncB type="linear" slope="0.36"/></feComponentTransfer>
+        <feFlood style="flood-color: light-dark(#fff, #000); flood-opacity: 0.64" result="tint"/>
+        <feMerge result="dim"><feMergeNode in="rich"/><feMergeNode in="tint"/></feMerge>
         <feComposite in="dim" in2="mask" operator="in" result="center"/>
         <feMerge><feMergeNode in="bent"/><feMergeNode in="center"/></feMerge>`;
     filters.append(filter);
