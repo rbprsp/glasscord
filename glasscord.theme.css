@@ -1192,6 +1192,14 @@
     border-radius: 50%;
 }
 
+.callContainer_hbKzX7 .button_wIG9Rr.button_wIG9Rr {
+    flex: none;
+    width: auto;
+    min-width: 40px;
+    padding-inline: 8px;
+    border-radius: 20px;
+}
+
 .callContainer_hbKzX7 :is(.leftTrayIcon_hbKzX7, .rightTrayIcon_hbKzX7, .button_wIG9Rr):hover {
     background: var(--gc-tile-hover), var(--gc-glass);
 }
