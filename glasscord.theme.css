@@ -169,8 +169,8 @@
 
     --mention-background: rgb(10 132 255 / 0.2);
     --mention-foreground: #a9d5ff;
-    --message-mentioned-background-default: rgb(255 159 10 / 0.1);
-    --message-mentioned-background-hover: rgb(255 159 10 / 0.14);
+    --message-mentioned-background-default: color-mix(in srgb, var(--gc-accent) 3%, transparent);
+    --message-mentioned-background-hover: color-mix(in srgb, var(--gc-accent) 5%, transparent);
 
     --status-online: #30d158;
     --status-positive: #30d158;
@@ -251,8 +251,8 @@
 
     --mention-background: rgb(10 132 255 / 0.16);
     --mention-foreground: #004a99;
-    --message-mentioned-background-default: rgb(255 159 10 / 0.16);
-    --message-mentioned-background-hover: rgb(255 159 10 / 0.22);
+    --message-mentioned-background-default: color-mix(in srgb, var(--gc-accent) 4%, transparent);
+    --message-mentioned-background-hover: color-mix(in srgb, var(--gc-accent) 7%, transparent);
 
     --status-online: #28a745;
     --status-positive: #28a745;
@@ -584,6 +584,20 @@
 
 .contentWrapper_58b0l2 .header_6c9R7U {
     background: light-dark(rgb(246 246 249 / 0.94), rgb(34 34 37 / 0.94));
+}
+
+.mentioned_SY_P2T {
+    border-radius: 14px;
+    box-shadow: var(--gc-rim-tile);
+}
+
+.mentioned_SY_P2T::before {
+    box-sizing: border-box;
+    width: 14px;
+    border-inline-start: 3px solid color-mix(in srgb, var(--gc-accent) 45%, transparent);
+    border-start-start-radius: 14px;
+    border-end-start-radius: 14px;
+    background: none;
 }
 
 .hasText_F7qvhY,
