@@ -16,6 +16,7 @@ import * as background from "./background";
 import { HEART } from "./config";
 import * as glass from "./glass";
 import * as heart from "./heart";
+import * as members from "./members";
 import managedStyle from "./style.css?managed";
 import * as switching from "./switching";
 
@@ -44,6 +45,12 @@ function connectRelay() {
 }
 
 const showScrollbars = (show: boolean) => document.documentElement.toggleAttribute("data-gc-hide-scrollbars", !show);
+
+const membersSize = (): members.Size => ({ width: settings.store.membersWidth, compact: settings.store.membersCompact });
+
+function showMembers() {
+    if (running) members.show(membersSize());
+}
 
 function BackgroundSetting() {
     const [busy, setBusy] = useState(false);
@@ -139,6 +146,19 @@ const settings = definePluginSettings({
         default: false,
         onChange: (hide: boolean) => showScrollbars(!running || !hide)
     },
+    membersCompact: {
+        type: OptionType.BOOLEAN,
+        description: "Show only avatars in the member list. You can also drag its left edge, or double-click it",
+        default: false,
+        onChange: showMembers
+    },
+    membersWidth: {
+        type: OptionType.NUMBER,
+        description: "Member list width",
+        default: members.DEFAULT_WIDTH,
+        hidden: true,
+        onChange: showMembers
+    },
     shareInvisible: {
         type: OptionType.BOOLEAN,
         description: "Your partner sees you even while you're Invisible. Needs the key",
@@ -164,10 +184,28 @@ export default definePlugin({
     settings,
     managedStyle,
 
+    patches: [{
+        find: "updateMaxContentFeedRowSeen:",
+        replacement: {
+            match: /sectionHeight:(18\+\i),rowHeight:42/,
+            replace: "sectionHeight:$self.useHeadingHeight($1),rowHeight:42"
+        }
+    }],
+
+    useHeadingHeight(height: number) {
+        const { membersCompact } = settings.use(["membersCompact"]);
+        return running && membersCompact ? members.COMPACT_HEADING : height;
+    },
+
     start() {
         running = true;
         background.start(view);
         showScrollbars(!settings.store.hideScrollbars);
+        members.start(membersSize, ({ width, compact }) => {
+            settings.store.membersWidth = width;
+            settings.store.membersCompact = compact;
+            showMembers();
+        });
         switching.start();
         heart.start();
         connectRelay();
@@ -178,6 +216,7 @@ export default definePlugin({
         running = false;
         glass.stop();
         document.documentElement.removeAttribute("data-gc-low-end");
+        members.stop();
         switching.stop();
         heart.stop();
         background.stop();
