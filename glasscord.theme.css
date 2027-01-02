@@ -705,6 +705,7 @@
 }
 
 .panels_pog62O .labelWrapper_4LJE6I {
+    container: gc-voice / inline-size;
     position: relative;
     flex: 1;
     min-width: 0;
@@ -713,7 +714,19 @@
 .panels_pog62O .rtcConnectionStatusLabel_4LJE6I {
     anchor-name: --gc-voice-title;
     width: fit-content;
+    max-width: 100%;
     height: 18px;
+}
+
+.panels_pog62O .labelWrapper_4LJE6I:has(.vc-callTimer-timer) .rtcConnectionStatusLabel_4LJE6I {
+    max-width: calc(100% - 60px);
+}
+
+.panels_pog62O .rtcConnectionStatusLabel_4LJE6I :is(.default_Dq3ch1, .hovered_Dq3ch1, .text_Ybsmt1) {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .panels_pog62O .rtcConnectionStatusConnected_4LJE6I {
@@ -740,6 +753,26 @@
     font-size: 12px;
     font-weight: 500;
     line-height: 18px;
+}
+
+@container gc-voice (max-width: 264px) {
+    .panels_pog62O .labelWrapper_4LJE6I .rtcConnectionStatusLabel_4LJE6I.rtcConnectionStatusLabel_4LJE6I {
+        max-width: 100%;
+    }
+
+    .panels_pog62O .rtcConnectionStatusLabel_4LJE6I .text_Ybsmt1 {
+        font-size: 13px;
+    }
+
+    .panels_pog62O .labelWrapper_4LJE6I .vc-callTimer-timer.vc-callTimer-timer {
+        position-anchor: auto;
+        inset: auto 0 0 auto;
+        line-height: 16px;
+    }
+
+    .panels_pog62O .labelWrapper_4LJE6I:has(.vc-callTimer-timer) .channel_9U6LUN {
+        padding-inline-end: 54px;
+    }
 }
 
 .panels_pog62O .voiceButtonsContainer_9U6LUN {
@@ -788,6 +821,62 @@
 
 .panels_pog62O .actionButtons_9U6LUN .button_9U6LUN.buttonColor_9U6LUN.button_9OQtot:not(.buttonActive_9U6LUN):hover {
     background: light-dark(rgb(0 0 0 / 0.06), rgb(255 255 255 / 0.1));
+}
+
+.panels_pog62O .actionButtons_9U6LUN .button_9U6LUN.buttonColor_9U6LUN.buttonActive_9U6LUN.button_9OQtot {
+    height: 28px;
+    margin: 3px;
+    width: calc(100% - 6px);
+    min-width: 0;
+    border-radius: 14px;
+}
+
+.container_TP1WMf.container_TP1WMf,
+.debugPanelStandalone_TP1WMf.debugPanelStandalone_TP1WMf {
+    width: 320px;
+    max-width: none;
+    border: 0;
+    border-radius: 22px;
+    background: var(--gc-glass);
+    -webkit-backdrop-filter: var(--gc-filter);
+    backdrop-filter: var(--gc-filter);
+    box-shadow: var(--gc-shadow);
+}
+
+.tabPanel_TP1WMf {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.graphContainer_BlzJTq {
+    display: grid;
+    justify-content: center;
+    margin-bottom: 12px;
+    padding: 12px 0 10px;
+    border-radius: 14px;
+    background: var(--gc-tile);
+    box-shadow: var(--gc-rim-tile);
+    overflow: hidden;
+}
+
+.buttons_BlzJTq {
+    flex-wrap: wrap;
+}
+
+.buttons_BlzJTq.buttons_BlzJTq > * {
+    flex: 1 1 auto;
+    width: auto;
+}
+
+.codeGrid_pZNdvq {
+    border-radius: 14px;
+    background: var(--gc-tile);
+    box-shadow: var(--gc-rim-tile);
+}
+
+.securedBanner_ymaupl.securedBanner_ymaupl {
+    justify-content: center;
+    border: 0;
+    border-radius: 14px;
 }
 
 .panels_pog62O .clickablePing_4LJE6I.largeClickablePing_4LJE6I {
@@ -849,6 +938,23 @@
     aspect-ratio: 1;
     border-radius: 50%;
     box-shadow: none;
+}
+
+.panels_pog62O.panels_pog62O {
+    display: flex;
+    flex-direction: column;
+}
+
+.panels_pog62O > * {
+    flex-shrink: 0;
+}
+
+.panels_pog62O > .wrapper_9U6LUN {
+    order: 1;
+}
+
+.panels_pog62O > .container_g6VwXp {
+    order: 2;
 }
 
 .panels_pog62O .wrapper_jdr5pz {
@@ -1102,14 +1208,31 @@
 
 .container_g6VwXp .buttons_g6VwXp > .button_Y-8oZW:not(.redGlow_Y-8oZW),
 .container_g6VwXp .buttons_g6VwXp > .audioButtonParent_gKpIZP:not(.hasColorGlow_gKpIZP) {
+    position: absolute;
     opacity: 0;
-    transition: opacity 300ms ease-in-out 120ms, scale 380ms var(--gc-spring);
+    transition: opacity 300ms ease-in-out 120ms, scale 380ms var(--gc-spring), position 0s 420ms allow-discrete;
 }
 
 .container_g6VwXp:hover .buttons_g6VwXp.buttons_g6VwXp > *,
+.container_g6VwXp:has(.buttons_g6VwXp [aria-expanded="true"]) .buttons_g6VwXp.buttons_g6VwXp > *,
 .keyboard-mode .container_g6VwXp:focus-within .buttons_g6VwXp.buttons_g6VwXp > * {
+    position: relative;
     opacity: 1;
     transition: opacity 180ms ease-out, scale 380ms var(--gc-spring);
+}
+
+.container_g6VwXp {
+    container: gc-account / inline-size;
+}
+
+@container gc-account (max-width: 300px) {
+    .buttons_g6VwXp.buttons_g6VwXp {
+        gap: 2px;
+    }
+
+    .buttons_g6VwXp .audioButtonParent_gKpIZP .buttonChevron_gKpIZP {
+        display: none;
+    }
 }
 
 .backForwardButtons_nS9Yqn,
