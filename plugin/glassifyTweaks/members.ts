@@ -47,7 +47,7 @@ function settle() {
         drag.panel.style.setProperty(WIDTH, `${target}px`);
         return;
     }
-    if (widthStyle) widthStyle.textContent = `:root { ${WIDTH}: ${target}px; }`;
+    if (widthStyle) widthStyle.textContent = `${PANEL} { ${WIDTH}: ${target}px; }`;
     findPanel()?.style.removeProperty(WIDTH);
 }
 

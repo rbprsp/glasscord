@@ -1,4 +1,10 @@
 
+@property --smooth-switch-side {
+    syntax: "<number>";
+    inherits: false;
+    initial-value: 1;
+}
+
 @property --gc-px {
     syntax: "<length>";
     inherits: false;
@@ -397,7 +403,7 @@ html[data-gc-low-end] {
     overflow: hidden;
 }
 
-[data-gc-members="compact"] .membersGroup_86es0b > * {
+[data-gc-members="compact"] .membersGroup_86es0b > .membersGroupHeader_86es0b {
     opacity: 0;
 }
 
