@@ -396,6 +396,7 @@
 
 .channelTextArea_2x8-Qn::before,
 .menu_M3qk4j::before,
+.popoutWrapper_Xa_Vtp::before,
 .tooltip_ZDdyhE::before,
 .tooltip_3_v8qp::before,
 .buttonsInner_SY_P2T::before,
@@ -514,6 +515,34 @@
     -webkit-backdrop-filter: var(--gc-filter);
     backdrop-filter: var(--gc-filter);
     box-shadow: var(--gc-shadow);
+}
+
+.users_QQRrAh:not(.extraLong_QQRrAh),
+.total_QQRrAh:not(.extraLong_QQRrAh) {
+    justify-content: center;
+    padding-inline: 0 3px;
+}
+
+.popoutWrapper_Xa_Vtp {
+    border-radius: 16px;
+    background: var(--gc-glass);
+    -webkit-backdrop-filter: var(--gc-filter);
+    backdrop-filter: var(--gc-filter);
+    box-shadow: var(--gc-shadow);
+    overflow: hidden;
+}
+
+.scroller_Xa_Vtp {
+    border-radius: inherit;
+    background: transparent;
+}
+
+.memberListItem_Xa_Vtp {
+    border-radius: 9px;
+}
+
+.memberListItem_Xa_Vtp:not(.popoutDisabled_Xa_Vtp):hover {
+    background: light-dark(rgb(0 0 0 / 0.07), rgb(255 255 255 / 0.1));
 }
 
 .item_M3qk4j,
@@ -1489,6 +1518,7 @@
 }
 
 .full-motion .menu_M3qk4j::before,
+.full-motion .popoutWrapper_Xa_Vtp::before,
 .full-motion .contentWrapper_58b0l2::before {
     animation: gc-glint 620ms var(--gc-settle);
 }
@@ -1601,6 +1631,7 @@
     }
 
     .full-motion .menu_M3qk4j::before,
+    .full-motion .popoutWrapper_Xa_Vtp::before,
     .full-motion .contentWrapper_58b0l2::before,
     .full-motion .root__KoJTP::before,
     .full-motion .container_dvN-MP::before,
