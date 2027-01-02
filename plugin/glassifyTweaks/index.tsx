@@ -17,6 +17,7 @@ import { HEART } from "./config";
 import * as glass from "./glass";
 import * as heart from "./heart";
 import * as members from "./members";
+import * as player from "./player";
 import managedStyle from "./style.css?managed";
 import * as switching from "./switching";
 
@@ -159,6 +160,12 @@ const settings = definePluginSettings({
         hidden: true,
         onChange: showMembers
     },
+    playerCompact: {
+        type: OptionType.BOOLEAN,
+        description: "Spotify player takes one row",
+        default: false,
+        hidden: true
+    },
     shareInvisible: {
         type: OptionType.BOOLEAN,
         description: "Your partner sees you even while you're Invisible. Needs the key",
@@ -206,6 +213,7 @@ export default definePlugin({
             settings.store.membersCompact = compact;
             showMembers();
         });
+        player.start(settings.store.playerCompact, compact => settings.store.playerCompact = compact);
         switching.start();
         heart.start();
         connectRelay();
@@ -217,6 +225,7 @@ export default definePlugin({
         glass.stop();
         document.documentElement.removeAttribute("data-gc-low-end");
         members.stop();
+        player.stop();
         switching.stop();
         heart.stop();
         background.stop();
